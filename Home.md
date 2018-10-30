@@ -27,3 +27,36 @@ $ rails s
 を忘れていた。
 
 cssが反映しないっぽい。
+***
+##リリースノートの作り方
+
+### バージョンの命名則
+`${VERSION} = ver-${MAJOR}.${MINOR}.${PATCH}`
+${MAJOR} = 0
+${MINOR} = 1
+${PATCH} = (日付４桁)
+
+例) `ver-0.9.1023`
+
+### リリースノート作成方法
+1. ターミナル上で
+  `git tag -a ${VERSION} -m "第 n スプリント" <commit id>` （n はスプリントの番号）
+  `git push origin ${VERSION}`
+
+2. github 上で
+   **releases** にアクセス
+![release](https://user-images.githubusercontent.com/19949534/47339830-61af6f00-d6d7-11e8-8f5f-0fafb3d29b89.png)
+  
+
+  先頭に今 push した tag があるのでクリック（ここでは `tmp` としている）
+![example_tag](https://user-images.githubusercontent.com/19949534/47340072-1e093500-d6d8-11e8-8f06-457bf59fde86.png)
+
+
+  右上の Edit Tag をクリック
+![edit_tag](https://user-images.githubusercontent.com/19949534/47340142-50b32d80-d6d8-11e8-97d3-f01cc94b3d7a.png)
+
+
+  Release title は何も書かずに
+  Describe this tag にリリースの内容を書く
+  prerelease にチェックを入れて Submit
+![edit_page](https://user-images.githubusercontent.com/19949534/47340266-a25bb800-d6d8-11e8-8c93-8e7bf2c420ce.png)
